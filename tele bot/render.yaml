@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: telegram-forwarder
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python forwarder.py
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: PHONE
+        sync: false
+      - key: SOURCE_CHANNEL
+        sync: false
+      - key: DEST_CHANNEL
+        sync: false
